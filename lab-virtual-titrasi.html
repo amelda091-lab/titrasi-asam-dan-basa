@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab Virtual Titrasi Asam dan Basa</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#1c2430;--mut:#5b6678;--line:#d9dee6;--ac:#0b6e6e;--acx:#fff;--pk:#e0187a;--gf:rgba(170,215,235,.22);--gs:#5d7d92;--liq:#8fcbe9;--ok:#127a3d;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mut:#9ba6b8;--line:#2d3644;--ac:#3cc9c0;--acx:#06201f;--pk:#ff4fa3;--gf:rgba(120,180,210,.16);--gs:#88a6b9;--liq:#4a9fcb;--ok:#58d38a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#1a212b;--tx:#e8ecf2;--mut:#9ba6b8;--line:#2d3644;--ac:#3cc9c0;--acx:#06201f;--pk:#ff4fa3;--gf:rgba(120,180,210,.16);--gs:#88a6b9;--liq:#4a9fcb;--ok:#58d38a;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 6px}.eq{font-weight:600;margin:0 0 12px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pill{font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.pill.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}.pill.ok{color:var(--ok);border-color:var(--ok)}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+svg{width:100%;height:auto;display:block;max-height:68vh}
+#cap{margin:8px 0 0;font-size:.92rem;color:var(--mut);min-height:2.8em}
+.gl{fill:var(--gf);stroke:var(--gs);stroke-width:1.5}.lq{fill:var(--liq)}
+.sk{fill:#f0c4a0;stroke:#b98660}.sl{fill:#fff;stroke:#aeb7c4}.bench{stroke:var(--line);stroke-width:2}
+.mk{stroke:var(--tx);stroke-width:1}svg text{fill:var(--tx);font-size:10px}
+.btn{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:8px;font:inherit;cursor:pointer;touch-action:manipulation}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.btn.pri,.btn.go{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}.btn.done{border-color:var(--ok);color:var(--ok)}
+.hold{user-select:none;-webkit-user-select:none;touch-action:none}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.chk input{margin-top:5px;width:18px;height:18px}
+.k3{font-size:.85rem;color:var(--mut);margin:0 0 8px}
+.vol{font-size:1.6rem;font-weight:700}.msg{min-height:3em;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+label.f{display:block;margin:8px 0 2px;font-size:.9rem}
+input[type=text]{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{width:100%;min-height:150px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+#fin{position:fixed;inset:0;z-index:50;background:rgba(10,15,22,.72);display:flex;align-items:center;justify-content:center;padding:16px}#fin[hidden]{display:none}#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fc{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center;max-height:92vh;overflow:auto;animation:rise .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rise{from{transform:translateY(40px) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.fc svg{width:120px;height:120px;max-height:none;margin:0 auto}.fc h2{font-size:1.5rem;margin:6px 0}.rank{display:inline-block;background:var(--ac);color:var(--acx);border-radius:99px;padding:4px 14px;font-weight:700;margin:6px 0}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;text-align:left;font-size:.9rem}.stat div{border:1px solid var(--line);border-radius:8px;padding:6px 8px}.stat b{display:block;font-size:1.1rem}
+.bub{animation:up 2.4s ease-in infinite}@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.wob{animation:wob 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes wob{50%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.fc,.bub,.wob{animation:none}}
+.wrap{position:relative}#oops{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);pointer-events:none;text-align:center;width:86%}#oops.on{animation:pop 1.9s ease both}#oops b{display:block;font-size:4rem;line-height:1.1}#oops span{display:inline-block;background:var(--card);border:2px solid var(--bad);color:var(--bad);border-radius:12px;padding:6px 12px;font-weight:700;font-size:.95rem}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:1}15%{transform:translate(-50%,-50%) scale(1.25) rotate(8deg)}25%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.9);opacity:0}}
+.shake{animation:shk .5s}@keyframes shk{20%{transform:translateX(-9px) rotate(-1deg)}40%{transform:translateX(8px) rotate(1deg)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}.shake{animation:none}#oops.on{animation:none;transform:translate(-50%,-50%) scale(1)}}
+</style></head><body>
+<main>
+<h1>Lab Virtual Titrasi Asam dan Basa</h1>
+<p class="sub">Percobaan VII: menentukan konsentrasi HCl dengan NaOH 0,5 M dan indikator fenolftalein (PP). Setiap langkah mengikuti cara kerja pada penuntun praktikum.</p>
+<p class="eq">a × Va × Ma = b × Vb × Mb</p>
+<div class="steps" id="steps"></div>
+<div class="grid">
+<div class="card">
+<div class="wrap"><svg id="svg" viewBox="0 -70 400 470" role="img" aria-label="Animasi alat titrasi">
+<defs>
+<clipPath id="cF"><path d="M282 150V235C255 245 245 275 245 300C245 322 262 332 290 332C318 332 335 322 335 300C335 275 325 245 298 235V150Z"/></clipPath>
+<clipPath id="cB"><rect x="191.5" y="10" width="17" height="240"/></clipPath>
+<clipPath id="cE"><path d="M187 285V322L158 372Q155 390 175 390H225Q245 390 242 372L213 322V285Z"/></clipPath>
+</defs>
+<line class="bench" x1="0" y1="392" x2="400" y2="392"/>
+<g id="sA">
+ <rect class="gl" x="60" y="262" width="60" height="68" rx="8"/><rect class="gl" x="82" y="240" width="16" height="24"/>
+ <rect class="lq" x="62" y="282" width="56" height="46" rx="6"/><text x="90" y="312" text-anchor="middle">HCl pekat</text>
+ <g id="fA"><g clip-path="url(#cF)"><rect id="lA" class="lq" x="240" y="285" width="100" height="55"/></g>
+  <path class="gl" d="M282 150V235C255 245 245 275 245 300C245 322 262 332 290 332C318 332 335 322 335 300C335 275 325 245 298 235V150Z"/>
+  <line class="mk" x1="280" y1="170" x2="300" y2="170"/><rect id="cap1" x="283" y="140" width="14" height="10" rx="2" fill="#2a7de1" style="display:none"/></g>
+ <text x="290" y="352" text-anchor="middle">Labu ukur 100 mL</text>
+ <g id="wash" style="opacity:0"><g transform="translate(-16 44) rotate(-40 340 80)"><rect class="gl" x="320" y="80" width="42" height="80" rx="8"/><rect class="lq" x="322" y="110" width="38" height="48" rx="6"/><rect class="gl" x="334" y="66" width="14" height="14"/><path class="gl" d="M341 66V52H316V58H335V66Z"/></g></g>
+ <line id="st" x1="288" y1="120" x2="288" y2="285" stroke="var(--liq)" stroke-width="2.5" style="display:none"/>
+</g>
+<g id="sB" style="display:none">
+ <rect x="290" y="384" width="90" height="8" rx="2" fill="var(--gs)"/><rect x="330" y="-40" width="8" height="424" fill="var(--gs)"/><rect x="205" y="116" width="128" height="7" fill="var(--gs)"/><rect id="j1" x="184" y="106" width="7" height="28" rx="3" fill="var(--gs)"/><rect id="j2" x="209" y="106" width="7" height="28" rx="3" fill="var(--gs)"/><rect id="jb" x="184" y="127" width="32" height="5" fill="var(--gs)"/><g id="kn"><circle cx="322" cy="119.5" r="7" fill="var(--gs)" stroke="var(--bg)"/><line x1="322" y1="112.5" x2="322" y2="126.5" stroke="var(--bg)" stroke-width="2"/></g>
+ <g id="wb"><path class="gl" d="M165 340V390H235V340"/><text x="200" y="380" text-anchor="middle">limbah</text></g>
+ <g id="bu"><g clip-path="url(#cB)"><rect id="bL" class="lq" x="190" y="250" width="20" height="0"/></g>
+ <rect class="gl" x="190" y="10" width="20" height="240" rx="2"/><g id="tk"></g>
+ <path class="gl" d="M196 264H204L201 292H199Z"/><rect class="gl" x="194" y="248" width="12" height="16"/>
+ <rect id="hdl" x="178" y="253" width="44" height="6" rx="3" fill="#2a7de1"/>
+ <g id="hb" style="display:none"><rect class="sl" x="40" y="188" width="100" height="24" rx="6"/><rect class="sk" x="136" y="189" width="36" height="22" rx="10"/><rect class="sk" x="168" y="190" width="30" height="6" rx="3"/><rect class="sk" x="168" y="197" width="30" height="6" rx="3"/><rect class="sk" x="168" y="204" width="28" height="6" rx="3"/><rect class="sk" x="170" y="182" width="30" height="7" rx="3.5" transform="rotate(8 170 185)"/></g></g>
+ <line id="st2" x1="200" y1="292" x2="200" y2="385" stroke="var(--liq)" stroke-width="2.5" style="display:none"/>
+ <circle id="dp" class="lq" cx="200" cy="294" r="2.8" opacity="0"/>
+ <g id="fun" style="display:none"><path class="gl" d="M178 -22H222L206 8H194Z"/><rect class="gl" x="197" y="8" width="6" height="8"/></g>
+ <g id="bk" style="display:none;opacity:0"><g id="bkg"><rect class="gl" x="-24" y="0" width="48" height="50"/><rect class="lq" x="-22" y="14" width="44" height="34"/><text x="0" y="36" text-anchor="middle">NaOH 0,5 M</text></g></g>
+ <line id="stq" x1="214" y1="-29" x2="214" y2="-8" stroke="var(--liq)" stroke-width="3" style="display:none"/>
+ <g id="dr" style="display:none"><rect class="gl" x="-3" y="-60" width="6" height="55"/><path class="gl" d="M-3-5L0 0L3-5Z"/><circle cx="0" cy="-66" r="9" fill="#e5484d"/><text x="14" y="-30">PP</text></g>
+ <g id="fl" style="display:none"><g clip-path="url(#cE)"><rect id="eL" class="lq" x="150" y="390" width="100" height="0"/><rect id="eP" fill="var(--pk)" x="150" y="390" width="100" height="0" opacity="0"/></g>
+  <path class="gl" d="M187 285V322L158 372Q155 390 175 390H225Q245 390 242 372L213 322V285Z"/></g>
+</g>
+<g id="pip" style="display:none"><rect class="gl" x="-3" y="0" width="6" height="170" rx="3"/><ellipse class="gl" cx="0" cy="62" rx="9" ry="20"/>
+ <ellipse id="pipB" class="lq" cx="0" cy="62" rx="7" ry="18" opacity="0"/><rect id="pipL" class="lq" x="-2" y="170" width="4" height="0"/>
+ <line class="mk" x1="-6" y1="35" x2="6" y2="35"/><circle id="pd" class="lq" cx="0" cy="173" r="2.4" opacity="0"/><g id="pfl"><circle cx="0" cy="-10" r="10" fill="#e5484d"/></g><g id="pH"><rect class="sk" x="-13" y="0" width="26" height="30" rx="9"/><rect class="sk" x="-18" y="-6" width="14" height="8" rx="4"/><path d="M-6 9H9M-6 15H9M-6 21H9" stroke="#b98660"/></g></g>
+<g id="hR" style="display:none"><line x1="420" y1="392" x2="236" y2="314" stroke-width="26" stroke-linecap="round" class="sl"/><rect class="sk" x="176" y="298" width="50" height="22" rx="10"/><rect class="sk" x="166" y="301" width="22" height="8" rx="4"/><path d="M190 300V318M200 300V318M210 300V318" stroke="#b98660" stroke-width="1"/><text x="238" y="352">tangan kanan</text></g>
+<g id="hL" style="display:none"><rect class="sl" x="-10" y="244" width="100" height="26" rx="6"/><rect class="sk" x="86" y="246" width="30" height="22" rx="10"/>
+ <g id="fg"><rect class="sk" x="110" y="246" width="88" height="7" rx="3.5"/><rect class="sk" x="110" y="254" width="84" height="7" rx="3.5"/><rect class="sk" x="110" y="262" width="78" height="7" rx="3.5"/></g>
+ <rect class="sk" x="128" y="236" width="60" height="9" rx="4.5" transform="rotate(6 128 240)"/><text x="30" y="236">tangan kiri</text></g>
+</svg><div id="oops" aria-live="assertive"></div></div>
+<p id="cap" aria-live="polite">Centang alat pelindung diri, lalu mulai.</p>
+</div>
+<div class="card"><p class="k3" id="k3"></p><div id="panel"></div></div>
+</div>
+</main>
+<div id="fin" role="dialog" aria-modal="true" aria-label="Praktikum selesai" hidden><canvas id="cf"></canvas><div class="fc" id="fc"></div></div>
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const f=(x,d)=>x.toFixed(d).replace('.',',');
+function tw(ms,fn){return new Promise(res=>{const s=performance.now();(function k(n){const t=Math.min(1,(n-s)/ms);fn(ease(t),t);t<1?requestAnimationFrame(k):res()})(s)})}
+const show=(id,b)=>$(id).style.display=b?'':'none',say=t=>$('cap').textContent=t;
+const S={step:0,ppe:[0,0,0],warn:0,idx:0,busy:0,V:0,runs:[],flow:0,swU:0,fx:0,mode:'',checked:0};
+S.truth=+(0.15+Math.random()*0.3).toFixed(2);const newThr=()=>S.thr=S.truth*20+(Math.random()-.5)*.2;newThr();
+const NAMES=['K3','Pengenceran','Isi buret','Siapkan sampel','Titrasi','Hasil'];
+/* skala buret */
+(function(){let h='';for(let i=0;i<=25;i++){const y=30+i*8.4,L=i%5==0;h+=`<line class="mk" x1="${L?190:190}" x2="${L?200:195}" y1="${y}" y2="${y}"/>`+(L?`<text x="186" y="${y+3}" text-anchor="end">${i}</text>`:'')}$('tk').innerHTML=h})();
+/* setter animasi */
+const mvP=(x,y,r=0)=>$('pip').setAttribute('transform',`translate(${x} ${y}) rotate(${r} 0 170)`);
+const pf=v=>{const h=v*135;$('pipL').setAttribute('y',170-h);$('pipL').setAttribute('height',h);$('pipB').setAttribute('opacity',Math.min(1,Math.max(0,(v-.75)*8)))};
+const sq=v=>$('pfl').setAttribute('transform',`translate(0 -10) scale(1 ${1-.45*v}) translate(0 10)`);
+const setA=y=>{$('lA').setAttribute('y',y);$('lA').setAttribute('height',340-y)};
+const setB=y=>{$('bL').setAttribute('y',y);$('bL').setAttribute('height',Math.max(0,252-y))};
+const setE=v=>{for(const id of['eL','eP']){$(id).setAttribute('y',390-3*v);$(id).setAttribute('height',3*v+5)}};
+const hd=b=>{$('hdl').setAttribute('transform',`rotate(${b?90:0} 200 256)`);$('fg').setAttribute('transform',b?'rotate(7 110 257)':'')};
+let dx=0,dy=0;
+function place(){const t=`translate(${S.fx+dx} ${dy})`;$('fl').setAttribute('transform',t);$('hR').setAttribute('transform',t)}
+setA(285);
+
+/* ===== Pengenceran ===== */
+async function a1(){say('Pipet filler dipasang di ujung atas pipet. Ujung pipet dicelupkan ke HCl pekat. Tidak boleh dihisap dengan mulut.');
+ show('pip',1);pf(0);sq(0);$('pd').setAttribute('opacity',0);mvP(90,-40);
+ await tw(800,t=>mvP(90,lerp(-40,125,t)));
+ say('Filler diremas dulu, lalu dilepas pelan-pelan: larutan naik sedikit di atas tanda batas.');
+ await tw(500,t=>sq(t));await tw(1400,t=>{sq(1-t);pf(1.08*t)});await sleep(250);
+ await tw(800,t=>mvP(90,lerp(125,-40,t)));}
+async function a1b(){say('Ujung pipet dilap dengan tisu. Lalu filler ditekan sedikit sampai dasar meniskus tepat di tanda batas (dilihat sejajar mata).');
+ await tw(800,(_,t)=>mvP(90,-40,8*Math.sin(t*Math.PI*4)));
+ await tw(1000,t=>{pf(lerp(1.08,1,t));sq(.4*t)});await sleep(300);sq(0);}
+async function a2(){say('Pipet dipindah ke labu ukur yang sudah berisi sedikit akuades (asam dimasukkan ke air, bukan sebaliknya). Pipet dimiringkan sedikit, ujungnya menempel di dinding leher labu.');
+ await tw(900,t=>mvP(lerp(90,286,t),-40));await tw(700,t=>mvP(286,lerp(-40,40,t)));await tw(500,t=>mvP(286,40,8*t));
+ say('Larutan mengalir sendiri. Tunggu sekitar 15 detik. Tetes terakhir di ujung pipet jangan ditiup keluar.');
+ await tw(1700,t=>{pf(1-t);setA(lerp(285,281,t))});
+ $('pd').setAttribute('opacity',1);await sleep(1000);
+ await tw(700,t=>mvP(286,lerp(40,-40,t),8*(1-t)));$('pd').setAttribute('opacity',0);show('pip',0);}
+async function a3(){say('Akuades ditambahkan dari botol semprot. Dekat tanda batas, tambahkan tetes demi tetes sampai dasar meniskus tepat di garis.');
+ await tw(400,t=>$('wash').style.opacity=t);show('st',1);
+ await tw(1900,t=>{const y=lerp(281,185,t);setA(y);$('st').setAttribute('y2',y)});
+ $('st').setAttribute('stroke-width',1.2);
+ await tw(1500,t=>{const y=lerp(185,170,t);setA(y);$('st').setAttribute('y2',y)});
+ show('st',0);await tw(400,t=>$('wash').style.opacity=1-t);}
+async function a4(){say('Labu ditutup lalu dibolak-balik beberapa kali sampai larutan homogen. HCl encer ini disebut larutan Ma.');
+ show('cap1',1);await tw(3300,(_,t)=>$('fA').setAttribute('transform',`rotate(${90*(1-Math.cos(2*Math.PI*3*t))} 290 240)`));
+ $('fA').setAttribute('transform','');}
+/* ===== Buret ===== */
+const jaw=o=>{$('j1').setAttribute('x',lerp(184,166,o));$('j2').setAttribute('x',lerp(209,227,o));$('jb').setAttribute('x',lerp(184,166,o));$('jb').setAttribute('width',lerp(32,68,o))};
+const buP=(x,y,r)=>$('bu').setAttribute('transform',`translate(${x} ${y}) rotate(${r} 200 130)`);
+async function b0(){say('Klem statif sudah dibuka. Buret dipegang tegak dengan satu tangan, lalu dimasukkan ke dalam rahang klem.');
+ await tw(1500,t=>buP(lerp(-100,-6,t),lerp(50,0,t),lerp(-18,-2,t)));
+ say('Buret diluruskan sampai tegak lurus, skala 0 mL berada di atas.');
+ await tw(600,t=>buP(lerp(-6,0,t),0,lerp(-2,0,t)));
+ say('Sekrup klem diputar sampai buret terjepit kuat. Jangan terlalu keras agar kaca tidak pecah.');
+ await tw(1100,t=>{jaw(1-t);$('kn').setAttribute('transform',`rotate(${540*t} 322 119.5)`)});
+ await tw(500,t=>$('hb').style.opacity=1-t);show('hb',0);}
+async function b1(){say('Buret dibilas dengan sedikit NaOH, lalu corong dipasang dan NaOH 0,5 M dituang pelan-pelan. Keran harus tertutup.');
+ show('fun',1);show('bk',1);const bk=$('bkg');
+ await tw(900,t=>{$('bk').style.opacity=Math.min(1,t*2);bk.setAttribute('transform',`translate(${lerp(268,234.4,t)} ${lerp(-14,-45.4,t)}) rotate(${-40*t})`)});
+ show('stq',1);await tw(2400,t=>setB(lerp(250,18,t)));show('stq',0);
+ await tw(500,t=>{$('bk').style.opacity=1-t});show('bk',0);}
+async function b2(){say('Corong diangkat. Keran dibuka sebentar untuk mengusir gelembung udara di ujung buret, lalu permukaan diatur tepat di skala 0 mL.');
+ await tw(500,t=>$('fun').style.opacity=1-t);show('fun',0);hd(1);show('st2',1);$('st2').setAttribute('y2',385);
+ await tw(1600,t=>setB(lerp(18,30,t)));show('st2',0);hd(0);}
+/* ===== Sampel ===== */
+async function c1(){say('Pipet 10 mL HCl encer (Va), diambil dengan cara yang sama seperti tadi. Ujung pipet menempel di dinding leher Erlenmeyer, larutan dibiarkan mengalir, sisa tetes tidak ditiup.');
+ show('wb',0);show('fl',1);S.fx=-120;place();setE(0);show('pip',1);pf(1);sq(0);$('pd').setAttribute('opacity',0);
+ await tw(800,t=>mvP(lerp(-20,72,t),-40));await tw(700,t=>mvP(72,lerp(-40,130,t)));await tw(400,t=>mvP(72,130,8*t));
+ await tw(1500,t=>{pf(1-t);setE(10*t)});$('pd').setAttribute('opacity',1);await sleep(900);
+ await tw(700,t=>mvP(72,lerp(130,-40,t),8*(1-t)));$('pd').setAttribute('opacity',0);show('pip',0);}
+async function c2(){say('Tambahkan 3 tetes indikator PP. Dalam larutan asam PP tidak berwarna.');
+ show('dr',1);$('dr').setAttribute('transform','translate(80 250)');
+ for(let i=0;i<3;i++){await tw(380,t=>{$('dp').setAttribute('cx',80);$('dp').setAttribute('cy',lerp(256,358,t));$('dp').setAttribute('opacity',1)});$('dp').setAttribute('opacity',0);await sleep(180)}
+ $('dp').setAttribute('cx',200);show('dr',0);}
+async function c3(){say('Labu dipasang tepat di bawah ujung buret, ujung buret masuk sedikit ke mulut labu.');
+ await tw(1000,t=>{S.fx=lerp(-120,0,t);place()});}
+const ACT={1:[['Pasang pipet filler, hisap 5 mL HCl pekat',a1],['Lap ujung pipet, atur meniskus ke tanda batas',a1b],['Alirkan ke labu ukur, ujung pipet menempel di dinding',a2],['Tambahkan akuades sampai tanda batas',a3],['Tutup dan kocok sampai homogen',a4]],
+2:[['Pasang buret pada klem statif',b0],['Tuang NaOH 0,5 M ke buret lewat corong',b1],['Atur permukaan tepat ke skala 0 mL',b2]],
+3:[['Pipet 10 mL HCl encer ke Erlenmeyer',c1],['Tambahkan 3 tetes indikator PP',c2],['Pasang labu di bawah buret',c3]]};
+/* ===== Kuis dan tebak langkah ===== */
+S.qd=[];S.err=0;
+const updK=()=>$('k3').textContent=`Catatan K3: ${S.warn} peringatan · Salah tebak: ${S.err}`;
+const EM=['💥','🤪','🙈','😵‍💫','🫠','🙃','🤡'];
+function oops(m,w){fun();S.err++;if(w)S.warn++;updK();const o=$('oops');o.innerHTML=`<b>${EM[Math.random()*EM.length|0]}</b><span>${m}</span>`;o.classList.remove('on');void o.offsetWidth;o.classList.add('on');const c=$('svg');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');say(m);clearTimeout(S.ot);S.ot=setTimeout(()=>o.classList.remove('on'),1950)}
+const QZ=[
+{q:'Mengapa HCl pekat diencerkan dengan memasukkan asam ke dalam air, bukan sebaliknya?',o:['Agar warnanya lebih jernih','Pengenceran asam pekat melepas panas, air yang dituang ke asam bisa memercik','Supaya volumenya bertambah'],a:1,e:'Pengenceran asam pekat melepas panas. Asam ke air jauh lebih aman dari percikan.'},
+{q:'Indikator PP berwarna apa dalam larutan asam, dan apa saat titik akhir titrasi asam dengan basa?',o:['Tidak berwarna, lalu merah muda samar','Merah muda, lalu tidak berwarna','Kuning, lalu biru'],a:0,e:'PP tidak berwarna dalam asam dan menjadi merah muda samar saat basa berlebih sedikit di titik akhir.'},
+{q:'Mengapa buret dibilas dengan sedikit larutan NaOH sebelum diisi?',o:['Supaya kaca lebih mengilap','Agar konsentrasi NaOH tidak berubah oleh sisa air','Agar buret lebih dingin'],a:1,e:'Sisa air di dinding buret akan mengencerkan NaOH dan mengubah konsentrasinya.'},
+{q:'Pada pipet dan labu ukur, di mana dasar meniskus harus berada?',o:['Tepat di tanda batas, dibaca sejajar mata','Sedikit di atas tanda batas','Sedikit di bawah tanda batas'],a:0,e:'Dasar meniskus tepat di garis, mata sejajar, supaya volume tepat dan tidak paralaks.'},
+{q:'Titik akhir titrasi ditandai dengan...',o:['Merah muda samar yang bertahan sekitar 30 detik','Merah tua pekat','Larutan menjadi keruh'],a:0,e:'Merah muda samar yang bertahan tanda basa berlebih hanya setetes. Merah tua berarti kelewatan.'},
+{q:'Mengapa labu Erlenmeyer digoyang sambil titrasi?',o:['Agar titran bercampur merata dengan analit','Agar larutan menguap','Agar indikator habis'],a:0,e:'Goyangan mencampur titran dengan sampel supaya titik akhir terbaca tepat.'},
+{q:'Mengapa pipet volume tidak boleh dihisap dengan mulut?',o:['Karena cairan bisa tertelan dan HCl korosif','Karena pipet akan pecah','Karena volumenya jadi berkurang'],a:0,e:'Gunakan pipet filler. Cairan bisa tertelan dan HCl pekat berbahaya.'},
+{q:'Mengapa tetes terakhir di ujung pipet volume tidak ditiup keluar?',o:['Pipet sudah dikalibrasi dengan memperhitungkan sisa tetes itu','Tetes itu beracun','Meniup menambah gelembung'],a:0,e:'Volume pipet sudah memperhitungkan sisa tetes, jadi tidak ditiup.'},
+{q:'Apa tujuan membuka keran buret sebentar sebelum diatur ke 0 mL?',o:['Menghilangkan gelembung udara di ujung buret','Membersihkan indikator','Mendinginkan larutan'],a:0,e:'Gelembung udara di ujung buret membuat volume terbaca keliru.'},
+{q:'Dalam a × Va × Ma = b × Vb × Mb, apa arti Vb?',o:['Volume NaOH yang terpakai dari buret','Volume HCl yang dipipet','Volume akuades'],a:0,e:'Vb adalah volume basa (NaOH) dari buret sampai titik akhir.'},
+{q:'Mengapa titrasi diulang tiga kali?',o:['Untuk mendapat data rata-rata yang lebih teliti','Agar NaOH habis','Karena aturan sandang jas lab'],a:0,e:'Pengulangan dan rata-rata mengurangi kesalahan acak.'},
+{q:'Alat pelindung diri minimal saat bekerja dengan HCl dan NaOH adalah...',o:['Jas lab, kacamata pelindung, sarung tangan','Topi saja','Masker kain dan sandal'],a:0,e:'Jas lab, kacamata, dan sarung tangan melindungi kulit dan mata dari bahan korosif dan iritan.'},
+{q:'Pada pengenceran 5 mL menjadi 100 mL, faktor pengencerannya adalah...',o:['20 kali','5 kali','100 kali'],a:0,e:'100 ÷ 5 = 20, sebab itu HCl awal = Ma × 20.'}];
+function ask(cb){S.mode='';let pool=QZ.map((_,i)=>i).filter(i=>!S.qd.includes(i));if(!pool.length){S.qd=[];pool=QZ.map((_,i)=>i)}
+ const qi=pool[Math.random()*pool.length|0];S.qd.push(qi);const Q=QZ[qi];
+ S.quiz={Q,cb,m:'',opts:Q.o.map((t,i)=>({t,ok:i==Q.a})).sort(()=>Math.random()-.5)};say('Jawab dulu pertanyaan ini sebelum lanjut.');drawQ()}
+function drawQ(){const z=S.quiz;$('panel').innerHTML=`<h2>Pertanyaan sebelum lanjut</h2><p>${z.Q.q}</p>`+z.opts.map((o,i)=>`<button class="btn" ${o.dead?'disabled':''} onclick="ans(${i})">${o.dead?'✗ ':''}${o.t}</button>`).join('')+`<p class="msg bad">${z.m}</p>`}
+function ans(i){const z=S.quiz;if(!z)return;const o=z.opts[i];
+ if(o.ok){S.quiz=null;$('panel').innerHTML=`<h2 class="good">✓ Benar!</h2><p>${z.Q.e}</p><button class="btn go" id="qg">Mulai tahap berikutnya</button>`;$('qg').onclick=z.cb;say('Jawaban benar.')}
+ else{o.dead=1;z.m='Belum tepat, pikirkan lagi.';oops('Jawabannya belum tepat!',0);drawQ()}}
+const TR={
+a1:[['Hisap HCl pekat langsung dengan mulut','Aduh! HCl pekat itu korosif. Pipet tidak boleh dihisap dengan mulut.',1],['Tuang HCl pekat langsung dari botol ke labu ukur','Volumenya tidak terukur. Hasil jadi ngawur!']],
+a1b:[['Biarkan tetes menempel di ujung pipet, lanjut saja','Tetes yang menempel menambah volume. Meniskus belum tepat!'],['Atur meniskus sambil melihat dari atas','Pandangan dari atas bikin bacaan meleset (paralaks)!']],
+a2:[['Tiup pipet kuat-kuat supaya semua tetes keluar','Pipet sudah dikalibrasi dengan sisa tetes. Jangan ditiup!'],['Tuang HCl dari ketinggian supaya cepat','Cipratan ke mana-mana! Tempelkan ujung pipet ke dinding labu.',1]],
+a3:[['Tambahkan akuades sampai meluap dari leher labu','Kebanyakan! Larutan jadi terlalu encer dan harus diulang.'],['Tambahkan NaOH pekat biar cepat netral','Itu netralisasi, bukan pengenceran. Salah arah!',1]],
+a4:[['Kocok labu tanpa menutupnya','Larutan muncrat keluar! Tutup labunya dulu.',1],['Diamkan saja, nanti bercampur sendiri','Larutan tidak homogen: konsentrasi atas dan bawah beda.']],
+b0:[['Pegang buret dengan tangan saja sambil titrasi','Tangan Anda butuh dua-duanya! Buret harus dijepit klem.'],['Jepit buret miring supaya enak dilihat','Skala jadi miring dan volume terbaca salah!']],
+b1:[['Isi buret dengan HCl','Salah larutan! Buret berisi titran, yaitu NaOH.'],['Tuang NaOH langsung dari botol tanpa corong','Tumpah ke mana-mana! NaOH iritan, pakai corong.',1]],
+b2:[['Biarkan permukaan di skala 12 mL, nanti dihitung','Awal titrasi harus 0 mL supaya pembacaan tepat.'],['Biarkan gelembung udara di ujung buret','Gelembung membuat volume terbaca keliru!']],
+c1:[['Pipet 10 mL NaOH ke Erlenmeyer','Salah! Yang dipipet HCl encer. NaOH ada di buret.'],['Isi Erlenmeyer dengan akuades saja','Tanpa HCl tidak ada yang dititrasi!']],
+c2:[['Tuang setengah botol indikator PP','Kebanyakan! Cukup 3 tetes.'],['Teteskan indikator PP ke dalam buret','Indikator masuk ke sampel di Erlenmeyer, bukan ke buret.']],
+c3:[['Letakkan labu jauh dari buret','Tetes NaOH jatuh ke meja! Pasang tepat di bawah ujung buret.'],['Letakkan labu terbalik di bawah buret','Isinya tumpah! Ini bukan pertunjukan sulap.',1]]};
+function makeOpts(){const a=ACT[S.step][S.idx];S.opts=[{t:a[0],ok:1},...(TR[a[1].name]||[]).map(x=>({t:x[0],m:x[1],w:x[2]}))].sort(()=>Math.random()-.5);S.optsKey=S.step+':'+S.idx}
+function pick(i){const o=S.opts&&S.opts[i];if(S.busy||!o||o.dead)return;if(o.ok){S.opts=null;S.optsKey='';runAct(S.idx)}else{o.dead=1;oops(o.m,o.w);render()}}
+const _r=render;render=function(){_r();updK();const s=S.step;if(s<1||s>3)return;const A=ACT[s];
+ let h=`<h2>${INSTR[s]}</h2>`+A.slice(0,S.idx).map(a=>`<div class="good">✓ ${a[0]}</div>`).join('');
+ if(S.idx>=A.length)h+=`<button class="btn go" onclick="next()">${s==3?'Mulai titrasi':'Lanjut ke langkah berikutnya'}</button>`;
+ else if(S.busy)h+='<p class="msg">Perhatikan animasinya…</p>';
+ else{if(S.optsKey!=s+':'+S.idx)makeOpts();h+='<p class="msg">Apa yang kamu lakukan selanjutnya? Pilih langkah yang benar.</p>'+S.opts.map((o,i)=>`<button class="btn" ${o.dead?'disabled':''} onclick="pick(${i})">${o.dead?'✗ ':''}${o.t}</button>`).join('')}
+ $('panel').innerHTML=h};
+const INSTR={1:'Pengenceran: 5 mL HCl pekat diencerkan menjadi 100 mL.',2:'Siapkan buret berisi NaOH 0,5 M.',3:'Siapkan sampel: Va = 10 mL HCl encer.'};
+/* ===== Alur ===== */
+function enter(){const s=S.step;S.mode='';
+ if(s>=2){show('sA',0);show('sB',1)}
+ if(s==2){setB(250);show('wb',1);show('fl',0);buP(-100,50,-18);jaw(1);show('hb',1);$('hb').style.opacity=1;$('kn').setAttribute('transform','');say('Statif dan klem sudah berdiri. Pasang buret yang bersih pada klem.')}
+ if(s==4){S.mode='tit';show('hL',1);show('hR',1);S.V=0;upd();say('Tangan kiri memegang keran buret, tangan kanan memegang leher labu dan menggoyangnya melingkar sambil titrasi.')}
+ if(s==5){S.mode='';show('hL',0);show('hR',0);say('Titrasi selesai. Isi data hasil dan hitung konsentrasi HCl.')}}
+function start(){const miss=S.ppe.filter(x=>!x).length;
+ if(miss){S.warn+=1;updK();$('m0').textContent=`Lengkapi dulu ${miss} alat pelindung diri sebelum menyentuh bahan kimia.`;return}
+ ask(()=>{S.step=1;S.idx=0;enter();render();say('Mulai dari pengenceran HCl.')})}
+async function runAct(i){if(S.busy)return;S.busy=1;render();await ACT[S.step][i][1]();S.busy=0;S.idx++;render()}
+function next(){ask(()=>{S.step++;S.idx=0;enter();render()})}
+function render(){
+ $('steps').innerHTML=NAMES.map((n,i)=>`<span class="pill ${i==S.step?'on':i<S.step?'ok':''}">${i+1}. ${n}</span>`).join('');
+ $('k3').textContent=`Catatan K3: ${S.warn} peringatan`;
+ const p=$('panel');let h='';const s=S.step;
+ if(s==0){h=`<h2>Sebelum mulai: keselamatan kerja</h2><p>HCl yang belum diketahui konsentrasinya dianggap pekat dan korosif. NaOH iritan bagi kulit dan mata. Centang alat pelindung diri yang Anda pakai.</p>`+
+  ['Jas laboratorium terpasang dan rambut panjang diikat','Kacamata pelindung terpasang','Sarung tangan terpasang'].map((t,i)=>`<label class="chk"><input type="checkbox" ${S.ppe[i]?'checked':''} onchange="S.ppe[${i}]=this.checked?1:0"> ${t}</label>`).join('')+`<p class="msg bad" id="m0"></p><button class="btn go" onclick="start()">Mulai praktikum</button>`}
+ else if(s<=3){const A=ACT[s];h=`<h2>${INSTR[s]}</h2><p class="msg">Ikuti instruksi lalu tekan tombol aksi.</p>`+A.map((a,i)=>`<button class="btn ${i<S.idx?'done':''}" ${i!=S.idx||S.busy?'disabled':''} onclick="runAct(${i})">${i<S.idx?'✓ ':''}${a[0]}</button>`).join('');
+  if(S.idx>=A.length)h+=`<button class="btn go" onclick="next()">${s==3?'Mulai titrasi':'Lanjut ke langkah berikutnya'}</button>`}
+ else if(s==4){h=`<h2>Titrasi ulangan ke-<span id="rn">${S.runs.length+1}</span> dari 3</h2><div class="vol" id="vol"></div><p class="msg" id="tm"></p>
+  <button class="btn" id="hbt">Buka keran (aliran cepat)</button>
+  <button class="btn" id="d1">Teteskan 1 tetes (0,05 mL)</button>
+  <button class="btn" id="sw">Goyang labu: mati</button>
+  <button class="btn go" id="rec">Catat titik akhir</button><div id="tb"></div><div id="nx"></div>`}
+ else{h=`<h2>Hasil dan perhitungan</h2><div id="tb2"></div>
+  <label class="f">Volume NaOH rata-rata (mL)</label><input type="text" id="in1" inputmode="decimal">
+  <label class="f">Konsentrasi HCl encer, Ma (M)</label><input type="text" id="in2" inputmode="decimal">
+  <label class="f">Konsentrasi HCl awal (M)</label><input type="text" id="in3" inputmode="decimal">
+  <p class="sub">Rumus: Ma = (b × Vb × Mb) ÷ (a × Va), a = b = 1, Va = 10 mL. HCl awal = Ma × (100 ÷ 5).</p>
+  <p class="sub">Isi ketiga kolom dari data ulangan Anda, lalu periksa.</p>
+  <button class="btn go" onclick="chk()">Periksa</button><div id="co"></div>
+  <h2>Pertanyaan</h2><ol><li>Catatlah hasil percobaan, lalu hitunglah volume NaOH rata-rata.</li><li>Hitunglah konsentrasi HCl berdasarkan data percobaan.</li><li>Buatlah kesimpulan dari percobaan.</li></ol><div id="rp"></div>`}
+ p.innerHTML=h;
+ if(s==4)bindTit();if(s==5)$('tb2').innerHTML=tbl();}
+/* ===== Titrasi ===== */
+const tbl=()=>`<table><tr><th>Ulangan</th><th>Volume NaOH (mL)</th><th>Keterangan</th></tr>`+S.runs.map((r,i)=>`<tr><td>${i+1}</td><td>${f(r.v,2)}</td><td>${r.over?'lewat titik akhir':'merah muda samar'}</td></tr>`).join('')+`</table>`;
+const zone=()=>S.V<S.thr-1.2?0:S.V<S.thr?1:S.V<S.thr+.25?2:3;
+const ZM=['Teteskan cepat boleh, labu terus digoyang.','Merah muda sesaat muncul lalu hilang saat digoyang. Kurangi laju, teteskan satu per satu.','Merah muda samar bertahan sekitar 30 detik: ini titik akhir. Tutup keran, lalu catat.','Kelewatan: warna terlalu tua. Catat dengan keterangan, atau ulangi titrasi.'];
+let flash=0,lastZ=-1;
+function upd(add){S.V=Math.min(24.9,S.V);setB(30+S.V*8.4);setE(10+S.V);
+ if(add&&S.V<S.thr&&S.V>S.thr-1.2)flash=Math.max(flash,.2+.4*(S.V-(S.thr-1.2))/1.2);
+ if($('vol'))$('vol').textContent=`Volume terbaca: ${f(S.V,2)} mL`;
+ const z=zone();if($('tm')&&(z!=lastZ||add===0)){lastZ=z;$('tm').textContent=ZM[z]}}
+function bindTit(){const hb=$('hbt');lastZ=-1;S.flow=0;S.swOn=0;upd(0);
+ const on=()=>{if(S.busy)return;S.flow=1;hd(1);show('st2',1);hb.textContent='Keran terbuka: ketuk lagi untuk menutup'},off=()=>{if(!S.flow)return;S.flow=0;hd(0);show('st2',0);S.swU=performance.now()+1500;hb.textContent='Buka keran (aliran cepat)'};
+ hb.onclick=()=>S.flow?off():on();
+ $('d1').onclick=async()=>{if(S.busy||S.flow)return;S.busy=1;hd(1);const y=390-3*(10+S.V);
+  await tw(280,t=>{$('dp').setAttribute('cy',lerp(294,y,t));$('dp').setAttribute('opacity',1)});$('dp').setAttribute('opacity',0);
+  S.V+=.05;upd(1);S.swU=performance.now()+1500;hd(0);S.busy=0};
+ $('sw').onclick=()=>{S.swOn=!S.swOn;$('sw').textContent='Goyang labu: '+(S.swOn?'hidup':'mati')};
+ $('rec').onclick=rec;tb();}
+function tb(){$('tb').innerHTML=S.runs.length?tbl():''}
+function rec(){if(S.flow)$('hbt').click();if(S.busy)return;if(S.V<S.thr){$('tm').textContent='Belum ada warna merah muda yang bertahan. Lanjutkan titrasi dulu.';return}
+ S.runs.push({v:S.V,over:S.V>S.thr+.25});tb();$('rn').textContent=Math.min(3,S.runs.length+1);
+ $('rec').disabled=true;
+ $('nx').innerHTML=S.runs.length<3?`<button class="btn go" id="nr">Siapkan ulangan ke-${S.runs.length+1}</button>`:`<button class="btn go" id="nr">Lanjut ke hasil</button>`;
+ $('nr').onclick=async()=>{if(S.runs.length>=3){next();return}S.busy=1;$('nr').disabled=true;say('Buret diisi ulang ke 0 mL dan labu diisi 10 mL HCl encer + PP yang baru.');
+  const v0=S.V,fl0=flash;await tw(1100,t=>{S.V=v0*(1-t);flash=0;upd();$('eP').setAttribute('opacity',0)});S.V=0;newThr();lastZ=-1;upd(0);$('nx').innerHTML='';$('rec').disabled=false;S.busy=0;say('Titrasi ulangan dimulai.')}}
+let last=performance.now(),ang=0,amp=0;
+function frame(n){const d=Math.min(.05,(n-last)/1000);last=n;
+ if(S.mode=='tit'){
+  if(S.flow){S.V+=.6*d;upd(1);$('st2').setAttribute('y2',390-3*(10+S.V))}
+  const tgt=(S.flow||S.swOn||n<S.swU)?1:0;amp+=(tgt-amp)*.12;ang+=.3;dx=7*amp*Math.cos(ang);dy=4*amp*Math.sin(ang);place();
+  flash*=Math.pow(amp>.5?.12:.5,d);
+  const p=S.V>=S.thr?Math.min(.8,.22+(S.V-S.thr)*1.1):0;$('eP').setAttribute('opacity',Math.max(p,flash));
+  if(S.flow&&S.V>=24.9){S.flow=0;hd(0);show('st2',0);$('hbt').textContent='Buka keran (aliran cepat)'}}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* ===== Hasil ===== */
+function chk(){const vs=S.runs.map(r=>r.v),m=vs.reduce((a,b)=>a+b,0)/vs.length,Ma=m*.5/10,H=Ma*20;S.res={m,Ma,H,vs};
+ const g=id=>parseFloat(($(id).value||'').replace(',','.'));
+ $('co').innerHTML=[['in1',m,'Volume NaOH rata-rata',2,'mL'],['in2',Ma,'Ma',3,'M'],['in3',H,'HCl awal',2,'M']].map(([id,e,n,d,u])=>{const x=g(id),ok=Math.abs(x-e)<=Math.max(.02*e,.01);
+  return `<div class="${ok?'good':'bad'}">${ok?'✓':'✗'} ${n}: ${isNaN(x)?'belum diisi':ok?'benar':'belum tepat. Seharusnya '+f(e,d)+' '+u}</div>`}).join('');
+ if(['in1','in2','in3'].every((id,i)=>{const e=[m,Ma,H][i],x=g(id);return Math.abs(x-e)<=Math.max(.02*e,.01)})&&!S.fin){S.fin=1;setTimeout(()=>finale(m,Ma,H),600)}
+ const t=`Percobaan VII. Titrasi asam basa: penentuan konsentrasi HCl dengan NaOH 0,5 M, indikator PP.\nData volume NaOH: ${vs.map((v,i)=>`ulangan ${i+1} = ${f(v,2)} mL`).join('; ')}. Rata-rata = ${f(m,2)} mL.\nMa = (b × Vb × Mb) ÷ (a × Va) = (1 × ${f(m,2)} × 0,5) ÷ (1 × 10) = ${f(Ma,3)} M.\nHCl awal = Ma × (100 ÷ 5) = ${f(Ma,3)} × 20 = ${f(H,2)} M.\nKesimpulan: konsentrasi HCl yang dititrasi dengan NaOH 0,5 M adalah ${f(H,2)} M. Titik akhir ditandai warna merah muda samar yang bertahan sekitar 30 detik.`;
+ $('rp').innerHTML=`<h2>Teks laporan</h2><textarea id="rt" readonly>${t}</textarea><button class="btn" onclick="cp()">Salin teks laporan</button>`}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const col=['#e0187a','#3cc9c0','#ffd23f','#6c8cff','#ff8a3d','#7be07b'];
+ const P=Array.from({length:200},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*1.1,vx:(Math.random()-.5)*2,vy:2+Math.random()*3.5,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:col[Math.random()*col.length|0]}));let t=0;
+ (function k(){if($('fin').hidden)return;x.clearRect(0,0,c.width,c.height);let alive=0;
+ for(const p of P){p.x+=p.vx+Math.sin(p.y/30);p.y+=p.vy;p.r+=p.vr;if(p.y<c.height+20)alive++;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()}
+ if(alive&&++t<900)requestAnimationFrame(k)})()}
+function finale(m,Ma,H){const e=S.err,w=S.warn;
+ const rk=e==0&&w==0?['🏆','Analis Kimia Handal','Nol salah tebak dan nol peringatan K3. Mantap!']:e<=4&&w<=2?['🥈','Praktikan Teliti','Sempat tergelincir sedikit, tapi hasilnya akurat.']:['🥉','Praktikan Pantang Menyerah','Salah itu bagian dari belajar. Hasil akhirnya benar!'];
+ const P='M48 14h24v28l28 58q3 10-8 10H28q-11 0-8-10l28-58Z';
+ $('fc').innerHTML=`<svg viewBox="0 0 120 120" width="130" height="130" aria-hidden="true"><defs><clipPath id="cFin"><path d="${P}"/></clipPath></defs><g class="wob"><g clip-path="url(#cFin)"><rect x="0" y="72" width="120" height="50" fill="var(--pk)" opacity=".75"/></g><path d="${P}" fill="none" stroke="var(--gs)" stroke-width="3" stroke-linejoin="round"/><circle class="bub" cx="52" cy="95" r="3.5" fill="#fff" opacity=".8"/><circle class="bub" style="animation-delay:.8s" cx="68" cy="100" r="3" fill="#fff" opacity=".8"/><circle class="bub" style="animation-delay:1.5s" cx="60" cy="88" r="2.5" fill="#fff" opacity=".8"/></g><text x="96" y="24" font-size="18">✨</text><text x="6" y="36" font-size="16">🎉</text></svg>
+ <h2>Praktikum selesai!</h2><div class="rank">${rk[0]} ${rk[1]}</div><p>${rk[2]}</p>
+ <div class="stat"><div>Vb rata-rata<b>${f(m,2)} mL</b></div><div>Ma<b>${f(Ma,3)} M</b></div><div>HCl awal<b>${f(H,2)} M</b></div><div>Salah tebak · K3<b>${e} · ${w}</b></div></div>
+ <p class="sub">Titik akhir tercapai saat merah muda samar bertahan. Terima kasih sudah praktikum!</p>
+ <button class="btn go" id="fn1">Lihat teks laporan</button><button class="btn" id="fn2">Ulangi praktikum</button>`;
+ $('fin').hidden=false;$('fn1').onclick=()=>{$('fin').hidden=true;$('rp').scrollIntoView({behavior:'smooth'})};$('fn2').onclick=()=>location.reload();confetti()}
+/* ===== Suara ===== */
+const AU={x:null,on:false,nofx:false,n:0,touched:0};
+function actx(){if(!AU.x){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;const x=AU.x=new C();AU.m=x.createGain();AU.m.gain.value=.55;AU.m.connect(x.destination);
+ AU.d=x.createDelay(1);AU.d.delayTime.value=.45;const fb=x.createGain();fb.gain.value=.42;AU.d.connect(fb);fb.connect(AU.d);const w=x.createGain();w.gain.value=.4;AU.d.connect(w);w.connect(AU.m)}
+ if(AU.x.state=='suspended')AU.x.resume();return AU.x}
+function fun(){if(AU.nofx)return;const x=actx();if(!x)return;const t=x.currentTime,r=Math.random()*4|0;
+ const tn=(type,f0,f1,t0,d,v,lp)=>{const o=x.createOscillator(),g=x.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d+.05);let n=o;if(lp){const l=x.createBiquadFilter();l.type='lowpass';l.frequency.value=lp;o.connect(l);n=l}n.connect(g);g.connect(AU.m);o.start(t0);o.stop(t0+d+.1)};
+ if(r==0){[233,220,208].forEach((f,i)=>tn('sawtooth',f,f*.97,t+i*.34,.3,.2,900));tn('sawtooth',196,140,t+1.04,.9,.2,900)}
+ else if(r==1){tn('sine',180,720,t,.18,.35);tn('sine',720,140,t+.18,.5,.35)}
+ else if(r==2){tn('sine',1400,220,t,.9,.25)}
+ else{tn('square',220,70,t,.22,.2,700);tn('triangle',800,1500,t+.25,.12,.22);tn('triangle',1500,700,t+.37,.14,.22)}}
+async function cp(){const t=$('rt');t.select();try{await navigator.clipboard.writeText(t.value);say('Teks laporan disalin.')}catch(e){say('Teks sudah terpilih, salin manual dengan tekan lama.')}}
+render();
+</script></body></html>
